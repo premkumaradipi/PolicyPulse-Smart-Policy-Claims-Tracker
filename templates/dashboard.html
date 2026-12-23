@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}{{ {'dashboard':'Dashboard','my_policies':'My Policies','my_claims':'My Claims','profile':'Profile'}[view|default('dashboard')] }} | PolicyPulse{% endblock %}
+{% block content %}
+<section class="page-shell">
+  {% if view|default('dashboard') == 'dashboard' %}
+    <div class="page-heading"><div><span class="eyebrow">Customer workspace</span><h1>Welcome, {{ customer.full_name }}</h1></div><a class="button" href="{{ url_for('submit_claim') }}">Submit a claim</a></div>
+    <div class="stat-grid"><article><span>Total policies</span><strong>{{ stats.total }}</strong></article><article><span>Active policies</span><strong>{{ stats.active }}</strong></article><article><span>Total claims</span><strong>{{ stats.claims }}</strong></article><article><span>Pending claims</span><strong>{{ stats.pending }}</strong></article></div>
+    <div class="content-grid">
+      <div class="table-card"><div class="card-heading"><h2>Recent claims</h2><a href="{{ url_for('my_claims') }}">View all</a></div>
+        {% if recent %}<div class="table-wrap"><table><thead><tr><th>Policy</th><th>Amount</th><th>Status</th></tr></thead><tbody>{% for claim in recent %}<tr><td>{{ claim.policy_name }}</td><td>${{ "{:,.2f}".format(claim.claim_amount) }}</td><td><span class="status status-{{ claim.claim_status|lower|replace(' ','-') }}">{{ claim.claim_status }}</span></td></tr>{% endfor %}</tbody></table></div>
+        {% else %}<div class="empty-state small"><p>No claims submitted yet.</p></div>{% endif %}
+      </div>
+      <div class="table-card"><div class="card-heading"><h2>Recent enrollments</h2><a href="{{ url_for('my_policies') }}">View all</a></div>
+        {% if enrollments %}<div class="table-wrap"><table><thead><tr><th>Policy</th><th>Status</th></tr></thead><tbody>{% for item in enrollments %}<tr><td>{{ item.policy_name }}</td><td><span class="status status-{{ item.status|lower }}">{{ item.status }}</span></td></tr>{% endfor %}</tbody></table></div>
+        {% else %}<div class="empty-state small"><p>No policy applications yet.</p></div>{% endif %}
+      </div>
+    </div>
+  {% elif view == 'my_policies' %}
+    <div class="page-heading"><div><span class="eyebrow">Coverage</span><h1>My policies</h1></div><a class="button" href="{{ url_for('policies') }}">Explore policies</a></div>
+    {% if enrollments %}<div class="policy-grid">{% for item in enrollments %}<article class="policy-card"><span class="status status-{{ item.status|lower }}">{{ item.status }}</span><h2>{{ item.policy_name }}</h2><p>{{ item.category }}</p><div class="policy-meta"><span><small>Premium</small><strong>${{ "%.2f"|format(item.premium_amount) }}</strong></span><span><small>Coverage</small><strong>${{ "{:,.0f}".format(item.coverage_amount) }}</strong></span></div>{% if item.status == 'Active' %}<a class="button button-outline" href="{{ url_for('submit_claim') }}">Submit claim</a>{% endif %}</article>{% endfor %}</div>
+    {% else %}<div class="empty-state"><h2>No policy applications</h2><p>Explore available coverage and submit your first application.</p><a class="button" href="{{ url_for('policies') }}">Browse policies</a></div>{% endif %}
+  {% elif view == 'my_claims' %}
+    <div class="page-heading"><div><span class="eyebrow">Claim activity</span><h1>My claims</h1></div><a class="button" href="{{ url_for('submit_claim') }}">Submit a claim</a></div>
+    {% if claims %}<div class="table-card"><div class="table-wrap"><table><thead><tr><th>Claim ID</th><th>Policy</th><th>Amount</th><th>Incident date</th><th>Status</th><th>Document</th></tr></thead><tbody>{% for claim in claims %}<tr><td>#{{ "%05d"|format(claim.id) }}</td><td>{{ claim.policy_name }}</td><td>${{ "{:,.2f}".format(claim.claim_amount) }}</td><td>{{ claim.incident_date }}</td><td><span class="status status-{{ claim.claim_status|lower|replace(' ','-') }}">{{ claim.claim_status }}</span></td><td>{% if claim.document_path %}<a href="{{ url_for('uploaded_file', filename=claim.document_path) }}" target="_blank">View</a>{% else %}-{% endif %}</td></tr>{% endfor %}</tbody></table></div></div>
+    {% else %}<div class="empty-state"><h2>No claims submitted</h2><p>Your submitted claims will appear here.</p></div>{% endif %}
+  {% elif view == 'profile' %}
+    <div class="page-heading"><div><span class="eyebrow">Account</span><h1>Personal information</h1></div></div>
+    <div class="profile-layout"><div class="profile-summary"><div class="avatar">{{ customer.full_name[:1]|upper }}</div><h2>{{ customer.full_name }}</h2><p>{{ customer.email }}</p></div>
+      <form class="form-card" method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><label>Full name<input name="full_name" value="{{ customer.full_name }}" required></label><label>Email<input value="{{ customer.email }}" disabled></label><label>Phone<input name="phone" value="{{ customer.phone }}" required></label><label>Address<textarea name="address" required>{{ customer.address }}</textarea></label><button class="button" type="submit">Save changes</button></form>
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

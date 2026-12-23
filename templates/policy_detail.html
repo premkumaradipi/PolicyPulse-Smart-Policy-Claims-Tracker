@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}{{ policy.policy_name }} | PolicyPulse{% endblock %}
+{% block content %}
+<section class="page-shell narrow"><a class="back-link" href="{{ url_for('policies') }}">&#8592; Back to policies</a>
+  <div class="detail-card"><span class="status status-active">{{ policy.category }}</span><h1>{{ policy.policy_name }}</h1><p>{{ policy.description }}</p>
+    <div class="detail-stats"><div><small>Premium</small><strong>${{ "%.2f"|format(policy.premium_amount) }}</strong></div><div><small>Coverage</small><strong>${{ "{:,.0f}".format(policy.coverage_amount) }}</strong></div><div><small>Duration</small><strong>{{ policy.duration }} days</strong></div></div>
+    {% if session.role == 'Customer' %}
+      {% if existing %}<div class="status-line">Application status: <strong>{{ existing.status }}</strong></div>{% else %}<form method="post" action="{{ url_for('apply_policy', policy_id=policy.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="button" type="submit">Apply for this policy</button></form>{% endif %}
+    {% elif not session.user_id %}<a class="button" href="{{ url_for('login') }}">Log in to apply</a>{% endif %}
+  </div>
+</section>
+{% endblock %}

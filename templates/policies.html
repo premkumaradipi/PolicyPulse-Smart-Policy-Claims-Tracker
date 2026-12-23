@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Insurance Policies | PolicyPulse{% endblock %}
+{% block content %}
+<section class="page-shell">
+  <div class="page-heading"><div><span class="eyebrow">Available coverage</span><h1>Explore policies</h1></div></div>
+  <form class="filter-bar" method="get">
+    <input type="search" name="q" value="{{ q }}" placeholder="Search policies">
+    <select name="category"><option value="">All categories</option>{% for item in categories %}<option value="{{ item }}" {% if category == item %}selected{% endif %}>{{ item }}</option>{% endfor %}</select>
+    <button class="button button-small" type="submit">Search</button>
+  </form>
+  {% if policies %}
+  <div class="policy-grid">{% for policy in policies %}
+    <article class="policy-card"><span class="status status-active">{{ policy.category }}</span><h2>{{ policy.policy_name }}</h2><p>{{ policy.description }}</p><div class="policy-meta"><span><small>Premium</small><strong>${{ "%.2f"|format(policy.premium_amount) }}</strong></span><span><small>Coverage</small><strong>${{ "{:,.0f}".format(policy.coverage_amount) }}</strong></span></div><a class="button button-outline" href="{{ url_for('policy_detail', policy_id=policy.id) }}">View details</a></article>
+  {% endfor %}</div>
+  {% else %}<div class="empty-state"><h2>No policies found</h2><p>Try another search or category.</p></div>{% endif %}
+</section>
+{% endblock %}

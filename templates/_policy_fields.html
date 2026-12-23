@@ -1,0 +1,4 @@
+<label>Policy name<input name="policy_name" required></label>
+<label>Category<select name="category" required>{% for category in ['Health Insurance','Life Insurance','Vehicle Insurance','Travel Insurance'] %}<option>{{ category }}</option>{% endfor %}</select></label>
+<label>Description<textarea name="description" required></textarea></label>
+<div class="form-grid"><label>Premium amount<input type="number" name="premium_amount" min="0" step="0.01" required></label><label>Coverage amount<input type="number" name="coverage_amount" min="0.01" step="0.01" required></label><label>Duration (days)<input type="number" name="duration" min="1" required></label><label>Status<select name="status"><option>Active</option><option>Inactive</option></select></label></div>

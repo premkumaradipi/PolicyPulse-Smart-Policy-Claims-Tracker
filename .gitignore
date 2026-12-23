@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+policypulse.db
+*.db
+.env
+.streamlit/secrets.toml
+uploads/*
+!uploads/.gitkeep

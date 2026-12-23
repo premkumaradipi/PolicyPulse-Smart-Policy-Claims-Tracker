@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}{% if mode == 'register' %}Create Account{% elif mode == '404' %}Page Not Found{% else %}Log In{% endif %} | PolicyPulse{% endblock %}
+{% block content %}
+<section class="auth-layout">
+  <div class="auth-aside"><span class="eyebrow">PolicyPulse</span><h1>{% if mode == 'register' %}Create your account{% elif mode == '404' %}We could not find that page{% else %}Welcome back{% endif %}</h1><p>Manage policies and claims from a single secure workspace.</p></div>
+  <div class="auth-card">
+    {% if mode == '404' %}
+      <h2>Page not found</h2><p>The requested page does not exist.</p><a class="button" href="{{ url_for('landing') }}">Return home</a>
+    {% elif mode == 'register' %}
+      <h2>Create account</h2>
+      <form method="post">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div class="form-grid"><label>Full name<input name="full_name" required autocomplete="name"></label><label>Email<input type="email" name="email" required autocomplete="email"></label><label>Phone number<input name="phone" required inputmode="tel"></label><label>Address<textarea name="address" required></textarea></label><label>Password<input type="password" name="password" required minlength="8" autocomplete="new-password"></label><label>Confirm password<input type="password" name="confirm_password" required autocomplete="new-password"></label></div>
+        <button class="button" type="submit">Create account</button>
+      </form>
+      <p class="auth-link">Already have an account? <a href="{{ url_for('login') }}">Log in</a></p>
+    {% else %}
+      <h2>Log in</h2>
+      <form method="post">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <label>Email<input type="email" name="email" required autocomplete="email"></label>
+        <label>Password<input type="password" name="password" required autocomplete="current-password"></label>
+        <button class="button" type="submit">Log in</button>
+      </form>
+      <p class="auth-link">New to PolicyPulse? <a href="{{ url_for('register') }}">Create an account</a></p>
+      <p class="demo-account">Demo admin: <strong>admin@policypulse.com</strong> / <strong>Admin@123</strong></p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Submit Claim | PolicyPulse{% endblock %}
+{% block content %}
+<section class="page-shell narrow">
+  <div class="page-heading"><div><span class="eyebrow">Claims</span><h1>Submit a claim</h1></div></div>
+  {% if eligible %}
+  <form class="form-card" method="post" enctype="multipart/form-data">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Active policy<select name="policy_id" required><option value="">Select a policy</option>{% for policy in eligible %}<option value="{{ policy.policy_id }}">{{ policy.policy_name }} (Coverage ${{ "{:,.0f}".format(policy.coverage_amount) }})</option>{% endfor %}</select></label>
+    <label>Claim amount<input type="number" name="claim_amount" min="0.01" step="0.01" required></label>
+    <label>Incident date<input type="date" name="incident_date" max="{{ now.strftime('%Y-%m-%d') }}" required></label>
+    <label>Description<textarea name="description" required></textarea></label>
+    <label>Supporting document<input type="file" name="document" accept=".pdf,.png,.jpg,.jpeg"></label>
+    <button class="button" type="submit">Submit claim</button>
+  </form>
+  {% else %}<div class="empty-state"><h2>No eligible policies</h2><p>You need an active, approved policy before submitting a claim.</p><a class="button" href="{{ url_for('my_policies') }}">View my policies</a></div>{% endif %}
+</section>
+{% endblock %}

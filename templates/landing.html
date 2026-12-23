@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}PolicyPulse | Smart Policy & Claims Tracker{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <span class="eyebrow">Insurance made clear</span>
+    <h1>Protection for the moments that matter.</h1>
+    <p>Explore policy options, manage your enrollments and track claims in one secure, straightforward workspace.</p>
+    <div class="hero-actions"><a class="button" href="{{ url_for('register') }}">Get Started</a><a class="button button-outline" href="{{ url_for('policies') }}">Explore Policies</a></div>
+  </div>
+  <div class="hero-panel">
+    <span class="panel-label">Policy overview</span>
+    <div class="overview-row"><span>Coverage options</span><strong>{{ policies|length }} available</strong></div>
+    <div class="overview-row"><span>Application process</span><strong>Simple and transparent</strong></div>
+    <div class="overview-row"><span>Claim tracking</span><strong>Real-time status</strong></div>
+  </div>
+</section>
+<section class="section">
+  <div class="section-heading"><div><span class="eyebrow">Policy categories</span><h2>Find the right protection</h2></div></div>
+  <div class="category-grid">
+    <article class="category-card"><span class="category-icon">H</span><h3>Health Insurance</h3><p>Plan for routine care and unexpected medical needs.</p></article>
+    <article class="category-card"><span class="category-icon">L</span><h3>Life Insurance</h3><p>Build a considered plan for your family's future.</p></article>
+    <article class="category-card"><span class="category-icon">V</span><h3>Vehicle Insurance</h3><p>Protection for your vehicle and everyday travel.</p></article>
+    <article class="category-card"><span class="category-icon">T</span><h3>Travel Insurance</h3><p>Support for eligible trip and travel disruptions.</p></article>
+  </div>
+</section>
+<section class="section section-soft">
+  <div class="section-heading"><div><span class="eyebrow">Why PolicyPulse</span><h2>Clarity at every step</h2></div></div>
+  <div class="feature-grid">
+    <article><strong>01</strong><h3>Clear policy details</h3><p>Review premiums, coverage limits and policy duration before applying.</p></article>
+    <article><strong>02</strong><h3>Secure account access</h3><p>Your account and personal information are protected with role-based access.</p></article>
+    <article><strong>03</strong><h3>Visible claim progress</h3><p>Track each claim from submission through review and final decision.</p></article>
+  </div>
+</section>
+<section class="section">
+  <div class="section-heading"><div><span class="eyebrow">How it works</span><h2>Three straightforward steps</h2></div></div>
+  <div class="steps">
+    <article><span>1</span><h3>Create an account</h3><p>Register with your customer details.</p></article>
+    <article><span>2</span><h3>Choose a policy</h3><p>Compare categories and submit an application.</p></article>
+    <article><span>3</span><h3>Manage and track</h3><p>View enrollments and submit claims when needed.</p></article>
+  </div>
+</section>
+{% endblock %}
